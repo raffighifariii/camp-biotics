@@ -1,15 +1,31 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
-test('guests are redirected to the login page', function () {
-    $this->get('/dashboard')->assertRedirect('/login');
+test('guests are redirected to the admin login page', function () {
+    $this->get('/dashboard')
+        ->assertRedirect(route('login', absolute: false));
 });
 
-test('authenticated users can visit the dashboard', function () {
-    $this->actingAs($user = User::factory()->create());
+test('non admin users cannot visit the dashboard', function () {
+    $user = User::factory()->create([
+        'is_admin' => false,
+    ]);
 
-    $this->get('/dashboard')->assertOk();
+    $this->actingAs($user)
+        ->get('/dashboard')
+        ->assertForbidden();
+});
+
+test('admin users can visit the dashboard', function () {
+    $user = User::factory()->create([
+        'is_admin' => true,
+    ]);
+
+    $this->actingAs($user)
+        ->get('/dashboard')
+        ->assertOk();
 });

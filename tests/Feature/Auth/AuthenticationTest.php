@@ -1,19 +1,22 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 test('login screen can be rendered', function () {
-    $response = $this->get('/login');
+    $response = $this->get(route('login', absolute: false));
 
-    $response->assertStatus(200);
+    $response->assertOk();
 });
 
 test('users can authenticate using the login screen', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create([
+        'is_admin' => true,
+    ]);
 
-    $response = $this->post('/login', [
+    $response = $this->post(route('login.store', absolute: false), [
         'email' => $user->email,
         'password' => 'password',
     ]);
@@ -23,9 +26,11 @@ test('users can authenticate using the login screen', function () {
 });
 
 test('users can not authenticate with invalid password', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create([
+        'is_admin' => true,
+    ]);
 
-    $this->post('/login', [
+    $this->post(route('login.store', absolute: false), [
         'email' => $user->email,
         'password' => 'wrong-password',
     ]);
@@ -34,9 +39,11 @@ test('users can not authenticate with invalid password', function () {
 });
 
 test('users can logout', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create([
+        'is_admin' => true,
+    ]);
 
-    $response = $this->actingAs($user)->post('/logout');
+    $response = $this->actingAs($user)->post(route('logout', absolute: false));
 
     $this->assertGuest();
     $response->assertRedirect('/');
