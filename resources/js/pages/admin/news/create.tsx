@@ -2,6 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import type { FormEvent, ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 
 type NewsForm = {
     title: string;
@@ -35,13 +36,64 @@ function inputClass(hasError: boolean) {
     ].join(' ');
 }
 
-function getStatusBadge(status: 'draft' | 'published') {
-    return status === 'published'
-        ? 'rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-950/30 dark:text-teal-300'
-        : 'rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700 dark:bg-orange-950/30 dark:text-orange-300';
+function selectClass(hasError: boolean) {
+    return `${inputClass(hasError)} appearance-none pr-12`;
 }
 
-export default function AdminNewsCreate() {
+type PreviewStatus = 'draft' | 'pending' | 'published';
+
+function getPreviewStatus(
+    status: 'draft' | 'published',
+    publishedAt: string,
+): PreviewStatus {
+    if (status === 'draft') {
+        return 'draft';
+    }
+
+    if (!publishedAt.trim()) {
+        return 'published';
+    }
+
+    const publishDate = new Date(publishedAt);
+
+    if (Number.isNaN(publishDate.getTime())) {
+        return 'published';
+    }
+
+    return publishDate.getTime() > Date.now() ? 'pending' : 'published';
+}
+
+function getStatusBadge(status: PreviewStatus) {
+    if (status === 'published') {
+        return 'rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-950/30 dark:text-teal-300';
+    }
+
+    if (status === 'pending') {
+        return 'rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-950/30 dark:text-amber-300';
+    }
+
+    return 'rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700 dark:bg-orange-950/30 dark:text-orange-300';
+}
+
+function getPreviewLabel(status: PreviewStatus) {
+    if (status === 'published') return 'Published';
+    if (status === 'pending') return 'Pending';
+    return 'Draft';
+}
+
+function getPreviewTitle(status: PreviewStatus) {
+    if (status === 'published') return 'Status Published';
+    if (status === 'pending') return 'Status Pending';
+    return 'Status Draft';
+}
+
+function getPreviewMeta(status: PreviewStatus) {
+    if (status === 'published') return 'Tanggal Publish Tersimpan';
+    if (status === 'pending') return 'Tayang Sesuai Jadwal';
+    return 'Belum Dipublikasikan';
+}
+
+export default function AdminNewsCreate({ categories }: { categories: string[] }) {
     const { data, setData, post, processing, errors } = useForm<NewsForm>({
         title: '',
         category: '',
@@ -57,6 +109,8 @@ export default function AdminNewsCreate() {
         e.preventDefault();
         post(route('admin.news.store'));
     }
+
+    const previewStatus = getPreviewStatus(data.status, data.published_at);
 
     return (
         <>
@@ -144,16 +198,25 @@ export default function AdminNewsCreate() {
                                             >
                                                 Kategori
                                             </label>
-                                            <input
-                                                id="category"
-                                                type="text"
-                                                value={data.category}
-                                                onChange={(e) =>
-                                                    setData('category', e.target.value)
-                                                }
-                                                className={inputClass(!!errors.category)}
-                                                placeholder="Contoh: Research"
-                                            />
+
+                                            <div className="relative">
+                                                <select
+                                                    id="category"
+                                                    value={data.category}
+                                                    onChange={(e) => setData('category', e.target.value)}
+                                                    className={selectClass(!!errors.category)}
+                                                >
+                                                    <option value="">Pilih kategori</option>
+                                                    {categories.map((category) => (
+                                                        <option key={category} value={category}>
+                                                            {category}
+                                                        </option>
+                                                    ))}
+                                                </select>
+
+                                                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/70" />
+                                            </div>
+
                                             {errors.category && (
                                                 <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">
                                                     {errors.category}
@@ -202,10 +265,6 @@ export default function AdminNewsCreate() {
                                                 className={inputClass(!!errors.thumbnail)}
                                                 placeholder="https://example.com/image.jpg"
                                             />
-                                            <p className="mt-2 text-sm text-muted-foreground">
-                                                Gunakan URL gambar yang valid agar thumbnail tampil
-                                                rapi pada halaman publik.
-                                            </p>
                                             {errors.thumbnail && (
                                                 <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">
                                                     {errors.thumbnail}
@@ -311,25 +370,29 @@ export default function AdminNewsCreate() {
                                             >
                                                 Status
                                             </label>
-                                            <select
-                                                id="status"
-                                                value={data.status}
-                                                onChange={(e) => {
-                                                    const value = e.target.value as
-                                                        | 'draft'
-                                                        | 'published';
 
-                                                    setData('status', value);
+                                            <div className="relative">
+                                                <select
+                                                    id="status"
+                                                    value={data.status}
+                                                    onChange={(e) => {
+                                                        const value = e.target.value as 'draft' | 'published';
 
-                                                    if (value === 'draft') {
-                                                        setData('published_at', '');
-                                                    }
-                                                }}
-                                                className={inputClass(!!errors.status)}
-                                            >
-                                                <option value="draft">Draft</option>
-                                                <option value="published">Published</option>
-                                            </select>
+                                                        setData('status', value);
+
+                                                        if (value === 'draft') {
+                                                            setData('published_at', '');
+                                                        }
+                                                    }}
+                                                    className={selectClass(!!errors.status)}
+                                                >
+                                                    <option value="draft">Draft</option>
+                                                    <option value="published">Published</option>
+                                                </select>
+
+                                                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/70" />
+                                            </div>
+
                                             {errors.status && (
                                                 <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">
                                                     {errors.status}
@@ -354,28 +417,28 @@ export default function AdminNewsCreate() {
                                                 disabled={data.status === 'draft'}
                                                 className={inputClass(!!errors.published_at)}
                                             />
-                                            <p className="mt-2 text-sm text-muted-foreground">
-                                                {data.status === 'draft'
-                                                    ? 'Saat status masih Draft, jadwal publish dinonaktifkan.'
-                                                    : 'Isi tanggal publish saat berita siap ditayangkan.'}
-                                            </p>
                                             {errors.published_at && (
                                                 <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">
                                                     {errors.published_at}
                                                 </p>
                                             )}
                                         </div>
+                                        
+                                        <div className="mt-4">
+                                            <label className="mb-2 block text-sm font-semibold text-foreground">
+                                                Preview Status
+                                            </label>
 
-                                        <div className="rounded-2xl bg-secondary px-4 py-4">
-                                            <div className="flex flex-wrap items-center gap-3">
-                                                <span className="text-sm font-semibold text-foreground">
-                                                    Preview Status:
-                                                </span>
-                                                <span className={getStatusBadge(data.status)}>
-                                                    {data.status === 'published'
-                                                        ? 'Published'
-                                                        : 'Draft'}
-                                                </span>
+                                            <div className="rounded-2xl bg-secondary px-4 py-3">
+                                                <div className="flex flex-wrap items-center justify-between gap-3">
+                                                    <span className="text-sm font-semibold text-foreground">
+                                                        {getPreviewTitle(previewStatus)}
+                                                    </span>
+
+                                                    <span className={getStatusBadge(previewStatus)}>
+                                                        {getPreviewLabel(previewStatus)}
+                                                    </span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -396,7 +459,7 @@ export default function AdminNewsCreate() {
                                         </div>
 
                                         <div className="rounded-2xl bg-secondary px-4 py-3">
-                                            Isi <span className="font-semibold text-foreground">excerpt</span> dengan ringkasan singkat agar preview berita lebih informatif.
+                                            Pilih <span className="font-semibold text-foreground">kategori</span> yang paling sesuai agar berita mudah difilter.
                                         </div>
 
                                         <div className="rounded-2xl bg-secondary px-4 py-3">

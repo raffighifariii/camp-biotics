@@ -8,17 +8,17 @@ const primaryResearch = [
     {
         title: 'Advanced Material Processing',
         description:
-            'Pengembangan material maju dan pendekatan rekayasa untuk mendukung inovasi terapan yang berkelanjutan.',
+            'Eksplorasi material fungsional, rekayasa proses, dan pendekatan eksperimental untuk mendukung pengembangan inovasi terapan.',
     },
     {
         title: 'Artificial Intelligence',
         description:
-            'Pemanfaatan machine learning dan sistem cerdas untuk analisis, prediksi, dan pengambilan keputusan berbasis data.',
+            'Pemanfaatan machine learning, analitik cerdas, dan sistem berbasis data untuk memperkuat penelitian modern.',
     },
     {
         title: 'Biophys-Informatics',
         description:
-            'Integrasi biofisika, komputasi, dan informatika untuk menjawab tantangan riset yang kompleks dan multidisiplin.',
+            'Pendekatan multidisiplin yang menghubungkan biofisika, komputasi, dan informatika dalam satu ekosistem ilmiah.',
     },
 ];
 
@@ -120,22 +120,22 @@ export default function Home() {
             <Head title="CAMP-BIOTICS" />
 
             <PublicLayout>
-                <section className="relative overflow-hidden border-b border-white/8 bg-[linear-gradient(135deg,#0f1115_0%,#171a20_58%,#232932_100%)]">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.14),transparent_22%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.045),transparent_24%)]" />
+                <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0f1115_0%,#171a20_56%,#232932_100%)]">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.14),transparent_20%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.04),transparent_24%)]" />
 
-                    <div className="relative mx-auto max-w-[1380px] px-5 py-8 sm:px-6 lg:px-8 lg:py-10">
-                        <div className="grid items-center gap-8 xl:grid-cols-[1.04fr_0.96fr]">
-                            <div className="max-w-4xl">
+                    <div className="relative mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-16">
+                        <div className="grid gap-10 xl:grid-cols-[1.02fr_0.98fr] xl:items-center">
+                            <Reveal className="max-w-4xl">
                                 <p className="inline-flex items-center rounded-full border border-[var(--brand-gold)]/20 bg-[var(--brand-gold)]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
                                     LP2M Universitas Negeri Padang
                                 </p>
 
-                                <h1 className="mt-5 text-4xl font-black leading-[1.06] text-white sm:text-5xl xl:text-6xl">
-                                    Riset Material Maju, Artificial Intelligence,
-                                    dan Biophys-Informatics.
+                                <h1 className="mt-5 text-4xl font-black leading-[1.06] text-white xl:text-6xl">
+                                    Riset Material Maju, Artificial Intelligence, dan
+                                    Biophys-Informatics.
                                 </h1>
 
-                                <p className="mt-5 max-w-2xl text-base leading-8 text-white/72 xl:text-lg">
+                                <p className="mt-6 max-w-3xl text-base leading-8 text-white/72 xl:text-[17px]">
                                     CAMP-BIOTICS merupakan pusat riset lintas
                                     disiplin yang menghubungkan pengembangan
                                     material maju, kecerdasan artifisial, dan
@@ -143,27 +143,27 @@ export default function Home() {
                                     yang relevan, kolaboratif, dan berkelanjutan.
                                 </p>
 
-                                <div className="mt-7 flex flex-col gap-4 sm:flex-row">
+                                <div className="mt-8 flex flex-wrap items-center gap-4">
                                     <button
                                         type="button"
                                         onClick={() =>
                                             scrollToSection('about-camp-biotics')
                                         }
-                                        className="inline-flex items-center justify-center rounded-full bg-[var(--brand-gold)] px-6 py-3 text-sm font-bold text-[var(--brand-navy-deep)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                                        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--brand-gold)] px-6 py-3 text-sm font-bold text-[#111111] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
                                     >
                                         Tentang CAMP-BIOTICS
                                     </button>
 
                                     <Link
                                         href="/news"
-                                        className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/8"
+                                        className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/8"
                                     >
                                         Lihat News
                                     </Link>
                                 </div>
-                            </div>
+                            </Reveal>
 
-                            <div className="xl:pl-2">
+                            <Reveal delay={120}>
                                 <div className="mx-auto max-w-[470px] rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.025))] p-6 shadow-2xl backdrop-blur-sm lg:p-7">
                                     <img
                                         src={DARK_LOGO}
@@ -172,7 +172,7 @@ export default function Home() {
                                     />
 
                                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                                        <div className="flex min-h-[148px] flex-col rounded-[22px] border border-white/8 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-gold)]/20">
+                                        <div className="flex min-h-[148px] flex-col rounded-[22px] border border-white/8 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-gold)]/20 hover:bg-white/8">
                                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-gold)]">
                                                 Interdisciplinary
                                             </p>
@@ -182,7 +182,7 @@ export default function Home() {
                                             </p>
                                         </div>
 
-                                        <div className="flex min-h-[148px] flex-col rounded-[22px] border border-white/8 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-gold)]/20">
+                                        <div className="flex min-h-[148px] flex-col rounded-[22px] border border-white/8 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-gold)]/20 hover:bg-white/8">
                                             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-gold)]">
                                                 Research Platform
                                             </p>
@@ -193,16 +193,16 @@ export default function Home() {
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Reveal>
                         </div>
                     </div>
                 </section>
 
                 <section
                     id="about-camp-biotics"
-                    className="scroll-mt-32 border-b border-[#ddd5c6] bg-[var(--brand-cream)]"
+                    className="scroll-mt-32 bg-[#fcfbf8]"
                 >
-                    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-18">
+                    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-16">
                         <Reveal className="grid gap-8 xl:grid-cols-[0.92fr_1.08fr] xl:items-start">
                             <div>
                                 <p className="text-sm font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
@@ -214,7 +214,7 @@ export default function Home() {
                                 </h2>
                             </div>
 
-                            <div className="space-y-5 text-[17px] leading-8 text-[#171a20]/74">
+                            <div className="space-y-5 text-base leading-8 text-[#171a20]/72 xl:text-[17px]">
                                 <p>
                                     Era Revolusi Industri 4.0 menuntut penguasaan
                                     teknologi di bidang material maju, kecerdasan
@@ -240,11 +240,12 @@ export default function Home() {
                         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                             {objectives.map((item, index) => (
                                 <Reveal key={item} delay={index * 90}>
-                                    <div className="flex min-h-[168px] flex-col rounded-[26px] border border-[#ddd5c6] bg-white px-7 py-6 shadow-[0_10px_30px_rgba(15,17,21,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(15,17,21,0.08)]">
-                                        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--brand-gold)] text-sm font-black text-[var(--brand-navy-deep)]">
+                                    <div className="flex min-h-[188px] flex-col rounded-[28px] border border-[#ddd5c6] bg-white p-7 shadow-[0_12px_32px_rgba(15,17,21,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,17,21,0.08)]">
+                                        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--brand-gold)] text-sm font-black text-[#111111]">
                                             {String(index + 1).padStart(2, '0')}
                                         </div>
-                                        <p className="text-base leading-8 text-[#171a20]/76">
+
+                                        <p className="mt-5 text-base leading-8 text-[#171a20]/74">
                                             {item}
                                         </p>
                                     </div>
@@ -254,177 +255,154 @@ export default function Home() {
                     </div>
                 </section>
 
-                <section className="border-b border-white/8 bg-[var(--brand-navy-deep)]">
-                    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-18">
-                        <Reveal className="grid gap-9 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
-                            <div>
-                                <p className="text-sm font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
-                                    Research Focus
-                                </p>
-                                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-white xl:text-5xl">
-                                    Fokus riset utama CAMP-BIOTICS.
-                                </h2>
-                                <p className="mt-5 max-w-xl text-base leading-8 text-white/68">
-                                    Halaman utama cukup menampilkan fokus riset
-                                    utama secara ringkas. Detail yang lebih lengkap
-                                    nantinya bisa masuk ke halaman Research and
-                                    Innovation.
-                                </p>
+                <section className="relative overflow-hidden bg-[linear-gradient(135deg,#101319_0%,#151922_56%,#20262e_100%)]">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.07),transparent_18%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.03),transparent_22%)]" />
 
-                                <div className="mt-8 rounded-[26px] border border-white/8 bg-white/4 p-5">
-                                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--brand-gold)]">
-                                        Supporting Domains
+                    <div className="relative mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-16">
+                        <Reveal className="mb-8 max-w-5xl">
+                            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--brand-gold)]">
+                                Research Focus
+                            </p>
+                            <h2 className="mt-3 text-3xl font-black leading-[1.08] text-white xl:text-5xl">
+                                Fokus riset utama CAMP-BIOTICS.
+                            </h2>
+                        </Reveal>
+
+                        <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
+                            <Reveal>
+                                <div>
+                                    <p className="max-w-2xl text-base leading-8 text-white/70 xl:text-[17px]">
+                                        Tiga bidang utama ini menjadi fondasi
+                                        pengembangan penelitian CAMP-BIOTICS, dengan
+                                        dukungan domain komputasi dan konsultasi
+                                        ilmiah yang saling melengkapi.
                                     </p>
 
-                                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                                        {supportingResearch.map((item, index) => (
-                                            <Reveal
-                                                key={item}
-                                                delay={index * 60}
-                                                className="h-full"
-                                            >
-                                                <div className="flex h-full items-center rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm font-medium text-white/78 transition duration-300 hover:border-[var(--brand-gold)]/20 hover:bg-white/8">
-                                                    {item}
-                                                </div>
-                                            </Reveal>
-                                        ))}
+                                    <div className="mt-8 rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.025))] p-6 backdrop-blur-sm">
+                                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-gold)]">
+                                            Supporting Domains
+                                        </p>
+
+                                        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                                            {supportingResearch.map((item, index) => (
+                                                <Reveal
+                                                    key={item}
+                                                    delay={index * 60}
+                                                >
+                                                    <div className="rounded-[18px] border border-white/8 bg-white/5 px-4 py-3 text-sm font-medium text-white/78 transition duration-300 hover:border-[var(--brand-gold)]/20 hover:bg-white/8">
+                                                        {item}
+                                                    </div>
+                                                </Reveal>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Reveal>
 
-                            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                            <div className="grid gap-6 xl:grid-cols-3">
                                 {primaryResearch.map((item, index) => (
-                                    <Reveal key={item.title} delay={index * 100}>
-                                        <div className="flex min-h-[320px] flex-col rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-7 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand-gold)]/20 hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03))]">
-                                            <div className="mb-5 h-1.5 w-16 rounded-full bg-[var(--brand-gold)]" />
-                                            <h3 className="min-h-[88px] text-[22px] font-black leading-[1.25] text-white">
+                                    <Reveal key={item.title} delay={index * 90}>
+                                        <div className="flex h-full flex-col rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.025))] p-7 transition duration-300 hover:-translate-y-1 hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03))]">
+                                            <div className="h-1.5 w-20 rounded-full bg-[var(--brand-gold)]" />
+
+                                            <h3 className="mt-6 text-[28px] font-black leading-[1.14] text-white">
                                                 {item.title}
                                             </h3>
-                                            <p className="mt-4 text-base leading-8 text-white/68">
+
+                                            <p className="mt-4 text-base leading-8 text-white/70">
                                                 {item.description}
                                             </p>
                                         </div>
                                     </Reveal>
                                 ))}
                             </div>
-                        </Reveal>
+                        </div>
                     </div>
                 </section>
 
-                <section className="border-b border-[#ddd5c6] bg-white">
-                    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-18">
-                        <Reveal className="grid gap-9 xl:grid-cols-[0.88fr_1.12fr] xl:items-start">
-                            <div>
-                                <p className="text-sm font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
-                                    Publications & Journals
-                                </p>
-                                <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#171a20] xl:text-5xl">
-                                    Jalur publikasi ilmiah dalam ekosistem
-                                    CAMP-BIOTICS.
-                                </h2>
-                                <p className="mt-5 max-w-xl text-base leading-8 text-[#171a20]/72">
-                                    Home tidak perlu memuat terlalu banyak detail.
-                                    Cukup tampilkan jalur publikasi utama agar
-                                    pengunjung langsung memahami arah dan output
-                                    ilmiah dari pusat riset ini.
-                                </p>
+                <section className="bg-[#fcfbf8]">
+                    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-16">
+                        <Reveal className="mb-8 max-w-5xl">
+                            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--brand-gold)]">
+                                Journals & Scientific Access
+                            </p>
+                            <h2 className="mt-3 max-w-4xl text-3xl font-black leading-[1.08] text-[#171a20] xl:text-5xl">
+                                Jalur publikasi ilmiah yang terhubung dengan
+                                CAMP-BIOTICS.
+                            </h2>
+                        </Reveal>
 
-                                <div className="mt-7">
-                                    <Link
-                                        href="/news"
-                                        className="inline-flex items-center justify-center rounded-full bg-[var(--brand-gold)] px-6 py-3 text-sm font-bold text-[var(--brand-navy-deep)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                        <div className="grid gap-6 lg:grid-cols-2">
+                            {journals.map((item, index) => (
+                                <Reveal key={item.code} delay={index * 100}>
+                                    <a
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="flex min-h-[310px] h-full flex-col rounded-[30px] border border-[#ddd5c6] bg-white p-8 shadow-[0_12px_32px_rgba(15,17,21,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,17,21,0.08)]"
                                     >
-                                        Buka Halaman News
-                                    </Link>
-                                </div>
-                            </div>
+                                        <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--brand-gold)]">
+                                            {item.code}
+                                        </p>
 
-                            <div className="grid gap-5 lg:grid-cols-2">
-                                {journals.map((item, index) => (
-                                    <Reveal key={item.code} delay={index * 100}>
-                                        <a
-                                            href={item.href}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="flex h-full min-h-[320px] flex-col rounded-[30px] border border-[#ddd5c6] bg-[var(--brand-cream)] p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(15,17,21,0.08)]"
-                                        >
-                                            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--brand-gold)]">
-                                                {item.code}
-                                            </p>
+                                        <h3 className="mt-5 text-[28px] font-black leading-[1.18] text-[#171a20]">
+                                            {item.title}
+                                        </h3>
 
-                                            <h3 className="mt-5 text-[22px] font-black leading-[1.28] text-[#171a20]">
-                                                {item.title}
-                                            </h3>
-
-                                            <p className="mt-auto pt-6 text-base leading-8 text-[#171a20]/72">
-                                                Akses jurnal untuk melihat publikasi dan
-                                                pengembangan keilmuan yang terhubung
-                                                dengan CAMP-BIOTICS.
-                                            </p>
-                                        </a>
-                                    </Reveal>
-                                ))}
-                            </div>
-                        </Reveal>
+                                        <p className="mt-auto pt-8 text-base leading-8 text-[#171a20]/72">
+                                            Akses jurnal untuk melihat publikasi,
+                                            pengembangan keilmuan, dan jejaring
+                                            ilmiah yang terhubung dengan
+                                            CAMP-BIOTICS.
+                                        </p>
+                                    </a>
+                                </Reveal>
+                            ))}
+                        </div>
                     </div>
                 </section>
 
-                <section className="bg-[var(--brand-cream)]">
-                    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-18">
-                        <Reveal>
-                            <div className="rounded-[34px] border border-[#ddd5c6] bg-white p-8 shadow-[0_12px_32px_rgba(15,17,21,0.05)] lg:p-10">
-                                <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
-                                    <div>
-                                        <p className="text-sm font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
-                                            Contact & Collaboration
-                                        </p>
-                                        <h2 className="mt-4 text-3xl font-black leading-[1.08] text-[#171a20] xl:text-4xl">
-                                            Ruang kolaborasi untuk riset dan komunikasi
-                                            ilmiah.
-                                        </h2>
-                                        <p className="mt-5 max-w-xl text-base leading-8 text-[#171a20]/72">
-                                            CAMP-BIOTICS terbuka untuk penguatan jejaring
-                                            riset, komunikasi ilmiah, dan pengembangan
-                                            inovasi yang bermanfaat bagi masyarakat.
-                                        </p>
-                                    </div>
+                <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0f1115_0%,#171a20_58%,#232932_100%)]">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.08),transparent_22%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.03),transparent_24%)]" />
 
-                                    <div className="grid gap-5 md:grid-cols-3">
-                                        <Reveal delay={0}>
-                                            <div className="flex h-full min-h-[178px] flex-col rounded-[24px] border border-[#ece5d6] bg-[var(--brand-cream)] p-6 transition duration-300 hover:-translate-y-1">
-                                                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-gold)]">
-                                                    Office
-                                                </p>
-                                                <p className="mt-4 text-base leading-8 text-[#171a20]/78">
-                                                    Jln. Prof. Dr. Hamka Air Tawar Padang,
-                                                    Indonesia 25131
-                                                </p>
-                                            </div>
-                                        </Reveal>
+                    <div className="relative mx-auto max-w-[1380px] px-5 py-14 sm:px-6 lg:px-8 lg:py-16">
+                        <Reveal className="grid gap-8 xl:grid-cols-[0.92fr_1.08fr] xl:items-center">
+                            <div>
+                                <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--brand-gold)]">
+                                    Explore More
+                                </p>
 
-                                        <Reveal delay={80}>
-                                            <div className="flex h-full min-h-[178px] flex-col rounded-[24px] border border-[#ece5d6] bg-[var(--brand-cream)] p-6 transition duration-300 hover:-translate-y-1">
-                                                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-gold)]">
-                                                    Website
-                                                </p>
-                                                <p className="mt-4 text-base leading-8 text-[#171a20]/78 break-words">
-                                                    campbiotics.lp2m.unp.ac.id
-                                                </p>
-                                            </div>
-                                        </Reveal>
+                                <h2 className="mt-3 text-3xl font-black leading-[1.08] text-white xl:text-5xl">
+                                    <span className="block whitespace-nowrap">
+                                        Lanjutkan eksplorasi
+                                    </span>
+                                    <span className="block whitespace-nowrap">
+                                        CAMP-BIOTICS.
+                                    </span>
+                                </h2>
 
-                                        <Reveal delay={160}>
-                                            <div className="flex h-full min-h-[178px] flex-col rounded-[24px] border border-[#ece5d6] bg-[var(--brand-cream)] p-6 transition duration-300 hover:-translate-y-1">
-                                                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-gold)]">
-                                                    Phone
-                                                </p>
-                                                <p className="mt-4 text-base leading-8 text-[#171a20]/78">
-                                                    +62-89693711428
-                                                </p>
-                                            </div>
-                                        </Reveal>
-                                    </div>
-                                </div>
+                                <p className="mt-5 max-w-2xl text-base leading-8 text-white/70">
+                                    Setelah melihat gambaran umum pusat riset,
+                                    pengunjung dapat melanjutkan ke halaman
+                                    Research and Innovation atau melihat berita
+                                    terbaru CAMP-BIOTICS.
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-4 sm:flex-row xl:justify-end">
+                                <Link
+                                    href="/research-and-innovation"
+                                    className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--brand-gold)] px-6 py-3 text-sm font-bold text-[#111111] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                                >
+                                    Research and Innovation
+                                </Link>
+
+                                <Link
+                                    href="/contact"
+                                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white/8"
+                                >
+                                    Contact
+                                </Link>
                             </div>
                         </Reveal>
                     </div>

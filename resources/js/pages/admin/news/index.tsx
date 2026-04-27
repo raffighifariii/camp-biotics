@@ -1,7 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { useState, type ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 
 type NewsItem = {
     id: number;
@@ -12,6 +12,12 @@ type NewsItem = {
     status: 'draft' | 'published';
     published_at: string | null;
     created_at: string;
+};
+
+type Filters = {
+    search: string;
+    category: string;
+    status: string;
 };
 
 type DeleteTarget = {
@@ -59,6 +65,16 @@ function getCategoryBadge(category: string) {
             <span className="break-words whitespace-normal">{category}</span>
         </span>
     );
+}
+
+function buildFilterPayload(filters: Filters) {
+    return Object.fromEntries(
+        Object.entries(filters).filter(([, value]) => value.trim() !== ''),
+    );
+}
+
+function inputClass() {
+    return 'w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#D8C897] focus:ring-4 focus:ring-[#D8C897]/15';
 }
 
 function ActionButtons({
@@ -161,14 +177,62 @@ function DeleteConfirmModal({
     );
 }
 
-export default function AdminNewsIndex({ news }: { news: NewsItem[] }) {
+export default function AdminNewsIndex({
+    news,
+    filters,
+    categories,
+}: {
+    news: NewsItem[];
+    filters: Partial<Filters>;
+    categories: string[];
+}) {
     const totalNews = news.length;
     const totalPublished = news.filter((item) => item.status === 'published').length;
     const totalDraft = totalNews - totalPublished;
     const latestUpdate = getLatestUpdate(news);
 
+    const hasActiveFilters = Boolean(
+        (filters.search ?? '').trim() ||
+            (filters.category ?? '').trim() ||
+            (filters.status ?? '').trim(),
+    );
+
+    const [searchValue, setSearchValue] = useState(filters.search ?? '');
+    const [categoryValue, setCategoryValue] = useState(filters.category ?? '');
+    const [statusValue, setStatusValue] = useState(filters.status ?? '');
+
     const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>(null);
     const [isDeleting, setIsDeleting] = useState(false);
+
+    function applyFilters(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        router.get(
+            route('admin.news.index'),
+            buildFilterPayload({
+                search: searchValue,
+                category: categoryValue,
+                status: statusValue,
+            }),
+            {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+            },
+        );
+    }
+
+    function resetFilters() {
+        setSearchValue('');
+        setCategoryValue('');
+        setStatusValue('');
+
+        router.get(route('admin.news.index'), {}, {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        });
+    }
 
     function openDeleteModal(slug: string, title: string) {
         setDeleteTarget({ slug, title });
@@ -239,13 +303,15 @@ export default function AdminNewsIndex({ news }: { news: NewsItem[] }) {
                     <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                         <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_1px_3px_rgba(27,42,78,0.08)] dark:shadow-none">
                             <p className="text-sm font-medium text-muted-foreground">
-                                Total Berita
+                                {hasActiveFilters ? 'Hasil Filter' : 'Total Berita'}
                             </p>
                             <h2 className="mt-3 text-3xl font-bold text-[#2F3743] dark:text-[#E6D6A8]">
                                 {totalNews}
                             </h2>
                             <p className="mt-2 text-sm text-muted-foreground">
-                                Seluruh data berita di sistem.
+                                {hasActiveFilters
+                                    ? 'Jumlah berita yang sesuai dengan pencarian saat ini.'
+                                    : 'Seluruh data berita di sistem.'}
                             </p>
                         </div>
 
@@ -282,6 +348,68 @@ export default function AdminNewsIndex({ news }: { news: NewsItem[] }) {
                                 Aktivitas pembaruan konten terakhir.
                             </p>
                         </div>
+                    </section>
+
+                    <section className="rounded-3xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(27,42,78,0.08)] dark:shadow-none">
+                        <div className="flex flex-col gap-2">
+                            <h2 className="text-xl font-bold text-foreground">
+                                Filter Berita
+                            </h2>
+                            <p className="text-sm text-muted-foreground">
+                                Cari berita berdasarkan judul, penulis, kategori, atau status.
+                            </p>
+                        </div>
+
+                        <form
+                            onSubmit={applyFilters}
+                            className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_220px_220px_auto_auto]"
+                        >
+                            <input
+                                type="text"
+                                value={searchValue}
+                                onChange={(e) => setSearchValue(e.target.value)}
+                                className={inputClass()}
+                                placeholder="Cari judul, penulis, atau slug..."
+                            />
+
+                            <select
+                                value={categoryValue}
+                                onChange={(e) => setCategoryValue(e.target.value)}
+                                className={inputClass()}
+                            >
+                                <option value="">Semua kategori</option>
+                                {categories.map((category) => (
+                                    <option key={category} value={category}>
+                                        {category}
+                                    </option>
+                                ))}
+                            </select>
+
+                            <select
+                                value={statusValue}
+                                onChange={(e) => setStatusValue(e.target.value)}
+                                className={inputClass()}
+                            >
+                                <option value="">Semua status</option>
+                                <option value="published">Published</option>
+                                <option value="draft">Draft</option>
+                            </select>
+
+                            <button
+                                type="submit"
+                                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-[#D8C897] px-5 text-sm font-semibold text-[#111318] transition hover:bg-[#E4D7AE]"
+                            >
+                                Terapkan
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={resetFilters}
+                                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-border px-5 text-sm font-semibold text-foreground transition hover:bg-accent"
+                            >
+                                Reset
+                            </button>
+                        </form>
                     </section>
 
                     <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_1px_3px_rgba(27,42,78,0.08)] dark:shadow-none">
@@ -414,7 +542,9 @@ export default function AdminNewsIndex({ news }: { news: NewsItem[] }) {
                                                 colSpan={7}
                                                 className="px-6 py-14 text-center text-sm text-muted-foreground"
                                             >
-                                                Belum ada berita.
+                                                {hasActiveFilters
+                                                    ? 'Tidak ada berita yang cocok dengan filter saat ini.'
+                                                    : 'Belum ada berita.'}
                                             </td>
                                         </tr>
                                     )}

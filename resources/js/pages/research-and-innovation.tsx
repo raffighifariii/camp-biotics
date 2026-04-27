@@ -296,9 +296,11 @@ export default function ResearchAndInnovation() {
                                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--brand-gold)]">
                                     Explore More
                                 </p>
-                                <h2 className="mt-3 text-3xl font-black text-white xl:text-4xl">
-                                    Lanjutkan eksplorasi informasi CAMP-BIOTICS.
-                                </h2>
+                                <h2 className="mt-3 text-3xl font-black leading-[1.08] text-white xl:text-5xl">
+                                        <span className="whitespace-nowrap">Lanjutkan eksplorasi informasi</span>
+                                        <br />
+                                        <span className="whitespace-nowrap">CAMP-BIOTICS.</span>
+                                    </h2>
                                 <p className="mt-5 max-w-2xl text-base leading-8 text-white/70">
                                     Setelah memahami arah riset dan inovasi, pengunjung dapat
                                     melanjutkan ke berita terbaru untuk melihat implementasi dan

@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class News extends Model
 {
+    public const CATEGORIES = [
+        'Research',
+        'Event',
+        'Education',
+        'Announcement',
+    ];
+
     protected $fillable = [
         'title',
         'slug',
@@ -23,6 +30,11 @@ class News extends Model
         'published_at' => 'datetime',
     ];
 
+    public static function categoryOptions(): array
+    {
+        return self::CATEGORIES;
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';
@@ -32,6 +44,7 @@ class News extends Model
     {
         return $query
             ->where('status', 'published')
-            ->whereNotNull('published_at');
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now());
     }
 }
