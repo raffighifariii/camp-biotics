@@ -1,0 +1,72 @@
+[
+    {
+        "id": 2,
+        "title": "Penelitian Terbaru: Probiotik Bantu Tingkatkan Imunitas Tubuh Secara Signifikan",
+        "slug": "penelitian-terbaru-probiotik-bantu-tingkatkan-imunitas-tubuh-secara-signifikan",
+        "category": "Research",
+        "thumbnail": "https:\/\/images.unsplash.com\/photo-1576091160399-112ba8d25d1d?w=800",
+        "excerpt": "Studi terbaru membuktikan konsumsi probiotik secara rutin dapat meningkatkan daya tahan tubuh hingga 40%.",
+        "content": "Sebuah penelitian yang dilakukan oleh tim ilmuwan dari Universitas Indonesia mengungkapkan bahwa konsumsi probiotik secara rutin selama 30 hari mampu meningkatkan jumlah sel imun tubuh secara signifikan. Penelitian ini melibatkan 200 responden berusia 20\u201345 tahun dan dipantau selama 3 bulan penuh.",
+        "author_name": "Admin CAMP-BIOTICS",
+        "status": "published",
+        "published_at": "2026-04-16T06:00:00.000000Z",
+        "created_at": "2026-04-07T10:16:09.000000Z",
+        "updated_at": "2026-04-14T05:24:48.000000Z"
+    },
+    {
+        "id": 3,
+        "title": "CAMP-BIOTICS Luncurkan Produk Suplemen Gut Health Generasi Terbaru",
+        "slug": "camp-biotics-luncurkan-produk-suplemen-gut-health-generasi-terbaru-kategori-produk",
+        "category": "Announcement",
+        "thumbnail": "https:\/\/images.unsplash.com\/photo-1550572017-edd951b55104?w=800",
+        "excerpt": "Produk terbaru CAMP-BIOTICS hadir dengan formula canggih untuk mendukung kesehatan pencernaan optimal.",
+        "content": "CAMP-BIOTICS resmi meluncurkan lini produk terbaru bertajuk \"GutMax Pro\" yang diformulasikan khusus dengan kombinasi 10 strain probiotik unggulan. Produk ini diklaim mampu memperbaiki keseimbangan mikrobioma usus dalam waktu 2 minggu pemakaian rutin.",
+        "author_name": "Admin CAMP-BIOTICS",
+        "status": "published",
+        "published_at": "2026-04-13T08:00:00.000000Z",
+        "created_at": "2026-04-07T10:16:54.000000Z",
+        "updated_at": "2026-04-19T10:25:33.000000Z"
+    },
+    {
+        "id": 4,
+        "title": "Tips Menjaga Kesehatan Pencernaan di Musim Hujan",
+        "slug": "tips-menjaga-kesehatan-pencernaan-di-musim-hujan",
+        "category": "Education",
+        "thumbnail": "https:\/\/images.unsplash.com\/photo-1512621776951-a57141f2eefd?w=800",
+        "excerpt": "Musim hujan rentan membawa penyakit saluran cerna. Simak tips ampuh menjaga pencernaan tetap sehat!",
+        "content": "Perubahan cuaca di musim hujan seringkali memicu gangguan pencernaan seperti diare, kembung, dan mual. Konsumsi makanan bergizi seimbang, minum air putih yang cukup, dan rutin mengonsumsi probiotik menjadi kunci utama menjaga kesehatan usus di musim ini.",
+        "author_name": "dr. Sari Putri",
+        "status": "published",
+        "published_at": "2025-04-12T05:00:00.000000Z",
+        "created_at": "2026-04-07T10:17:38.000000Z",
+        "updated_at": "2026-04-19T10:25:22.000000Z"
+    },
+    {
+        "id": 5,
+        "title": "Webinar Gratis: Kenali Manfaat Probiotik untuk Kesehatan Mental",
+        "slug": "webinar-gratis-kenali-manfaat-probiotik-untuk-kesehatan-mental",
+        "category": "Event",
+        "thumbnail": "https:\/\/images.unsplash.com\/photo-1588196749597-9ff075ee6b5b?w=800",
+        "excerpt": "CAMP-BIOTICS mengadakan webinar gratis membahas hubungan erat antara kesehatan usus dan kesehatan mental.",
+        "content": "Gut-brain axis atau hubungan antara usus dan otak kini menjadi topik hangat di dunia kesehatan. CAMP-BIOTICS mengundang Anda untuk bergabung dalam webinar gratis pada 20 April 2025 bersama pakar gastroenterologi dan psikologi klinis. Daftar sekarang dan dapatkan e-book eksklusif!",
+        "author_name": "Tim Redaksi CAMP-BIOTICS",
+        "status": "published",
+        "published_at": "2026-04-12T05:00:00.000000Z",
+        "created_at": "2026-04-07T10:18:41.000000Z",
+        "updated_at": "2026-04-19T10:49:14.000000Z"
+    },
+    {
+        "id": 6,
+        "title": "Studi: Anak yang Konsumsi Probiotik Lebih Jarang Sakit Dibanding Teman Sebayanya",
+        "slug": "studi-anak-yang-konsumsi-probiotik-lebih-jarang-sakit-dibanding-teman-sebayanya",
+        "category": "Research",
+        "thumbnail": "https:\/\/images.unsplash.com\/photo-1471864190281-a93a3070b6de?w=800",
+        "excerpt": "Penelitian pada 500 anak usia sekolah menunjukkan probiotik mampu menekan angka sakit hingga 35%.",
+        "content": "Riset yang dipublikasikan dalam jurnal internasional Pediatric Health Journal membuktikan bahwa anak-anak yang rutin mengonsumsi probiotik memiliki frekuensi sakit lebih rendah dibandingkan yang tidak. Temuan ini membuka peluang besar bagi pengembangan suplemen anak berbasis probiotik di Indonesia.",
+        "author_name": "dr. Budi Santoso, Sp.A",
+        "status": "published",
+        "published_at": "2026-04-19T19:10:00.000000Z",
+        "created_at": "2026-04-07T10:19:21.000000Z",
+        "updated_at": "2026-04-19T19:07:54.000000Z"
+    }
+]
