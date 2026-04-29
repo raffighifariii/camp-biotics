@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 
-const DARK_LOGO = '/images/brand/camp-biotics-logo-dark.PNG';
+const DARK_LOGO = '/images/brand/camp-biotics-logo-dark.png';
 
 const quickLinks = [
     { label: 'Home', href: '/' },
