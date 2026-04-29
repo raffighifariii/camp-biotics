@@ -2,7 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import PublicLayout from '@/layouts/public-layout';
 
-const DARK_LOGO = '/images/brand/camp-biotics-logo-dark.PNG';
+const DARK_LOGO = '/images/brand/camp-biotics-logo-dark.png';
 
 const primaryResearch = [
     {

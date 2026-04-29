@@ -1,4 +1,4 @@
-import{c as o}from"./app-logo-icon-Bo4Ig640.js";/**
+import{c as o}from"./app-logo-icon-DKhEtn3b.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.
