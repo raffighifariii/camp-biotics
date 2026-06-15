@@ -25,5 +25,14 @@ createInertiaApp({
     },
 });
 
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/' })
+      .then((reg) => console.log('SW terdaftar:', reg.scope))
+      .catch((err) => console.error('SW gagal:', err));
+  });
+}
+
 // This will set light / dark mode on load...
 initializeTheme();
