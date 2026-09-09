@@ -87,12 +87,6 @@ function getPreviewTitle(status: PreviewStatus) {
     return 'Status Draft';
 }
 
-function getPreviewMeta(status: PreviewStatus) {
-    if (status === 'published') return 'Tanggal Publish Tersimpan';
-    if (status === 'pending') return 'Tayang Sesuai Jadwal';
-    return 'Belum Dipublikasikan';
-}
-
 export default function AdminNewsCreate({ categories }: { categories: string[] }) {
     const { data, setData, post, processing, errors } = useForm<NewsForm>({
         title: '',
