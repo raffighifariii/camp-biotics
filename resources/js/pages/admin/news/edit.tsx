@@ -123,12 +123,6 @@ function getPreviewLabel(status: PreviewStatus) {
     return 'Draft';
 }
 
-function getPreviewTitle(status: PreviewStatus) {
-    if (status === 'published') return 'Status Published';
-    if (status === 'pending') return 'Status Pending';
-    return 'Status Draft';
-}
-
 function getPreviewMeta(status: PreviewStatus) {
     if (status === 'published') return 'Tanggal Publish Tersimpan';
     if (status === 'pending') return 'Tayang Sesuai Jadwal';
